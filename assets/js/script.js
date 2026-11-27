@@ -5,6 +5,7 @@ form.addEventListener('submit', function (event) {
 
     const weight = Number(document.getElementById('peso').value);
     const height = Number(document.getElementById('altura').value);
+    const nome = String(document.getElementById('nome').value);
 
     if (!Number.isFinite(weight) || !Number.isFinite(height) || weight <= 0 || height <= 0) {
         return;
@@ -28,6 +29,6 @@ form.addEventListener('submit', function (event) {
     }
 
     document.getElementById('valor').textContent = imc.toFixed(2);
-    document.querySelector('#descricao span').textContent = description;
+    document.querySelector('#descricao span').textContent = ("Olá, "+nome+"! seu tipo de IMC é: "+description+("."));
     document.getElementById('infos').classList.remove('hidden');
 });
